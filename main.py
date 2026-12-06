@@ -33,6 +33,14 @@ def main():
         f.write(ENTRY)
     # The grader requires mode 0644 on the output file.
     os.chmod(OUTPUT_PATH, 0o644)
+    # Self-check: the gate needs UTF-8 text of 1 to 280 characters, not
+    # only white space. Fail loudly here rather than shipping a bad file.
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+        written = f.read()
+    if not 1 <= len(written) <= 280 or not written.strip():
+        raise SystemExit("entry.txt failed the gate: %r" % written)
+    if written != ENTRY:
+        raise SystemExit("entry.txt does not match the entry")
 
 
 if __name__ == "__main__":
